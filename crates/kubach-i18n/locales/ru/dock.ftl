@@ -15,6 +15,11 @@ dock-container = Контейнер { $container }
 ## Полоса вкладок
 
 dock-tab-close = Закрыть
+# Меню вкладки по правому клику, после «Закрыть».
+dock-tab-close-others = Закрыть остальные
+dock-tab-close-right = Закрыть вкладки справа
+dock-tab-close-left = Закрыть вкладки слева
+dock-tab-close-all = Закрыть все
 dock-collapse = Свернуть
 dock-expand = Развернуть
 
@@ -76,6 +81,24 @@ dock-logs-pause = Пауза
 dock-logs-follow = Следить
 dock-logs-copy = Скопировать все строки
 dock-logs-clear = Очистить
+dock-logs-download = Скачать логи в файл
+dock-logs-download-visible = То, что видно (строки этой вкладки)
+dock-logs-download-all = Всё (весь лог с сервера)
+# $file: имя записываемого файла.
+dock-logs-downloading = Сохранение { $file }
+# $size: 12.3 MB (уже отформатировано).
+dock-logs-download-saved = Сохранено: { $path } ({ $size })
+# $sources: «web-0/init: нет прав; web-1/app: больше не существует».
+dock-logs-download-skipped = Нет в файле: { $sources }
+dock-logs-download-skip-forbidden = нет прав
+dock-logs-download-skip-gone = больше не существует
+# $source: pod/контейнер.
+dock-logs-download-forbidden = Нет прав на чтение логов { $source }. Ничего не сохранено.
+dock-logs-download-gone = { $source } больше не существует. Ничего не сохранено.
+dock-logs-download-source-failed = Не удалось прочитать логи { $source }: { $error }. Ничего не сохранено.
+dock-logs-download-file-failed = Не удалось записать { $path }: { $error }. Ничего не сохранено.
+dock-logs-download-locked = Скачивание остановлено: хранилище заблокировано. Ничего не сохранено.
+dock-logs-download-dismiss = Скрыть
 
 ## Терминалы shell и отладки
 
@@ -97,6 +120,8 @@ dock-exit-failed = Ошибка
 dock-exit-failed-message = Ошибка: { $message }
 dock-exit-disconnected = Отключён
 dock-vault-locked = Закрыто: хранилище заблокировано
+dock-vault-reopen-cannot-connect = Не открыто заново после разблокировки: не удалось подключиться к контексту { $context }: { $error }
+dock-vault-reopen-disconnected = Не открыто заново после разблокировки: контекст { $context } отключён
 
 ## Локальный терминал
 

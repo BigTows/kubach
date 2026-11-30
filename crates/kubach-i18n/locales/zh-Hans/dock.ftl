@@ -15,6 +15,11 @@ dock-container = 容器 { $container }
 ## 标签栏
 
 dock-tab-close = 关闭
+# 标签页的右键菜单，位于“关闭”之后。
+dock-tab-close-others = 关闭其他标签页
+dock-tab-close-right = 关闭右侧标签页
+dock-tab-close-left = 关闭左侧标签页
+dock-tab-close-all = 关闭全部
 dock-collapse = 收起
 dock-expand = 展开
 
@@ -70,6 +75,24 @@ dock-logs-pause = 暂停
 dock-logs-follow = 跟随
 dock-logs-copy = 复制所有行
 dock-logs-clear = 清除
+dock-logs-download = 将日志下载到文件
+dock-logs-download-visible = 可见内容（此标签页中的行）
+dock-logs-download-all = 全部（来自服务器的完整日志）
+# $file：正在写入的文件名。
+dock-logs-downloading = 正在保存 { $file }
+# $size：12.3 MB（已格式化）。
+dock-logs-download-saved = 已保存 { $path }（{ $size }）
+# $sources：“web-0/init：没有权限；web-1/app：已不存在”。
+dock-logs-download-skipped = 文件中不包含：{ $sources }
+dock-logs-download-skip-forbidden = 没有权限
+dock-logs-download-skip-gone = 已不存在
+# $source：pod/容器。
+dock-logs-download-forbidden = 没有读取 { $source } 日志的权限。未保存任何内容。
+dock-logs-download-gone = { $source } 已不存在。未保存任何内容。
+dock-logs-download-source-failed = 无法读取 { $source } 的日志：{ $error }。未保存任何内容。
+dock-logs-download-file-failed = 无法写入 { $path }：{ $error }。未保存任何内容。
+dock-logs-download-locked = 下载已停止：保险库已锁定。未保存任何内容。
+dock-logs-download-dismiss = 关闭
 
 ## Shell 和调试终端
 
@@ -91,6 +114,8 @@ dock-exit-failed = 失败
 dock-exit-failed-message = 失败：{ $message }
 dock-exit-disconnected = 已断开
 dock-vault-locked = 已关闭：保险库已锁定
+dock-vault-reopen-cannot-connect = 解锁后未重新打开：无法连接到上下文 { $context }：{ $error }
+dock-vault-reopen-disconnected = 解锁后未重新打开：上下文 { $context } 已断开
 
 ## 本地终端
 
