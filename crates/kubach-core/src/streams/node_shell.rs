@@ -22,6 +22,7 @@ use kube::{Client, ResourceExt as _};
 
 use self::owner::{Owner, Verdict};
 use super::StreamError;
+use super::exec::TTY_NEWLINES;
 use crate::deletion::{self, DeleteError};
 
 /// Default image: the pinned busybox of debug containers (#202); its
@@ -43,24 +44,16 @@ pub fn label_selector() -> String {
 }
 
 /// What the exec runs: a login shell in the host's namespaces, bash when
-/// the host has it.
+/// the host has it, on a TTY with the usual line ends ([`TTY_NEWLINES`]).
 pub fn shell_command() -> Vec<String> {
     [
-        "nsenter",
-        "-t",
-        "1",
-        "-m",
-        "-u",
-        "-i",
-        "-n",
-        "-p",
-        "--",
-        "sh",
-        "-c",
-        "command -v bash >/dev/null 2>&1 && exec bash -l || exec sh -l",
+        "nsenter", "-t", "1", "-m", "-u", "-i", "-n", "-p", "--", "sh", "-c",
     ]
     .iter()
     .map(|s| (*s).to_owned())
+    .chain([format!(
+        "{TTY_NEWLINES}; command -v bash >/dev/null 2>&1 && exec bash -l || exec sh -l"
+    )])
     .collect()
 }
 
@@ -502,6 +495,7 @@ mod tests {
             ["nsenter", "-t", "1", "-m", "-u", "-i", "-n", "-p", "--"]
         );
         assert!(command.last().unwrap().contains("bash -l"));
+        assert!(command.last().unwrap().starts_with("stty opost onlcr"));
         assert_eq!(
             label_selector(),
             "app.kubernetes.io/managed-by=kubach,kubach.dev/node-shell"
