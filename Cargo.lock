@@ -4643,7 +4643,7 @@ dependencies = [
 
 [[package]]
 name = "kubach-app"
-version = "2026.11.3"
+version = "2026.11.4"
 dependencies = [
  "arboard",
  "dirs 7.0.0",
@@ -4674,7 +4674,7 @@ dependencies = [
 
 [[package]]
 name = "kubach-core"
-version = "2026.11.3"
+version = "2026.11.4"
 dependencies = [
  "argon2 0.6.0",
  "base64 0.23.1",
@@ -4726,7 +4726,7 @@ dependencies = [
 
 [[package]]
 name = "kubach-i18n"
-version = "2026.11.3"
+version = "2026.11.4"
 dependencies = [
  "fluent-bundle",
  "fluent-syntax",
@@ -4735,7 +4735,7 @@ dependencies = [
 
 [[package]]
 name = "kubach-mcp"
-version = "2026.11.3"
+version = "2026.11.4"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -4760,7 +4760,7 @@ dependencies = [
 
 [[package]]
 name = "kubach-ui"
-version = "2026.11.3"
+version = "2026.11.4"
 dependencies = [
  "alacritty_terminal",
  "gpui-kit",
