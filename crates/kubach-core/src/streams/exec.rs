@@ -25,6 +25,15 @@ use crate::runtime::{self, BackgroundTask};
 /// started (#462). `/busybox/sh` is where distroless `:debug` images keep it.
 pub const SHELL_CANDIDATES: &[&str] = &["/bin/bash", "/bin/sh", "/bin/ash", "/busybox/sh"];
 
+/// Shell line that makes the TTY of the session turn `\n` of a program into
+/// `\r\n`. Linux does it by default, but some runtimes hand the container a
+/// TTY with `-onlcr` (seen on CRI-O 1.36), and the output of every command
+/// then walks to the right like a staircase, in `kubectl exec -it` too
+/// (#210). Fixing the TTY keeps full-screen programs working: they switch
+/// the translation off themselves, which an emulator that added `\r` on its
+/// own could not know. Silent where the image has no `stty`.
+pub const TTY_NEWLINES: &str = "stty opost onlcr 2>/dev/null";
+
 /// How long [`start_shell`] waits for the first output of a shell before it
 /// takes the shell as started. A missing executable fails much sooner.
 const SHELL_PROBE_TIMEOUT: Duration = Duration::from_secs(5);
@@ -44,6 +53,18 @@ impl SessionCommand {
     /// Runs the executable at `path` without arguments.
     pub fn program(path: &str) -> Self {
         Self::Exec(vec![path.to_owned()])
+    }
+
+    /// Runs the shell at `path` interactively on a TTY that ends lines the
+    /// usual way, see [`TTY_NEWLINES`]. The shell replaces the one that set
+    /// the TTY up, so the container runs `path` alone, as with
+    /// [`program`](Self::program).
+    pub fn shell(path: &str) -> Self {
+        Self::Exec(vec![
+            path.to_owned(),
+            "-c".to_owned(),
+            format!("{TTY_NEWLINES}; exec {path}"),
+        ])
     }
 }
 
@@ -351,7 +372,7 @@ async fn try_shell(
     shell: &str,
     options: &SessionOptions,
 ) -> Result<ShellAttempt<ExecSession>, StreamError> {
-    let command = SessionCommand::program(shell);
+    let command = SessionCommand::shell(shell);
     let mut session = match start_session(client, namespace, pod, command, options).await {
         Ok(session) => session,
         Err(error) if is_missing_executable(&error.to_string(), shell) => {
@@ -779,6 +800,18 @@ mod tests {
         assert_eq!(
             SessionCommand::program("/bin/sh"),
             SessionCommand::Exec(vec!["/bin/sh".into()])
+        );
+    }
+
+    #[test]
+    fn a_shell_fixes_the_newlines_of_its_tty_and_replaces_itself() {
+        assert_eq!(
+            SessionCommand::shell("/busybox/sh"),
+            SessionCommand::Exec(vec![
+                "/busybox/sh".into(),
+                "-c".into(),
+                "stty opost onlcr 2>/dev/null; exec /busybox/sh".into(),
+            ])
         );
     }
 
